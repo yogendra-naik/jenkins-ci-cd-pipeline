@@ -1,0 +1,14 @@
+
+{
+  "name": "nodejs-demo-app",
+  "version": "1.0.0",
+  "description": "Node.js application with Docker and GitHub Actions CI/CD",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --check app.js && node --check public/script.js"
+  },
+  "keywords": ["nodejs", "docker", "github-actions", "cicd"],
+  "author": "",
+  "license": "ISC"
+}
