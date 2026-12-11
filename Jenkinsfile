@@ -19,9 +19,19 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                echo 'Preparing application for deployment...'
+                echo 'Building Docker image...'
                 sh 'docker build -t nodejs-demo-app .'
+
+                echo 'Deploying application container...'
+                sh '''
+                    docker rm -f nodejs-demo-task2 || true
+                    docker run -d \
+                        --name nodejs-demo-task2 \
+                        -p 3000:3000 \
+                        nodejs-demo-app:latest
+                '''
             }
         }
     }
 }
+
